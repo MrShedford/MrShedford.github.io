@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 import { countByCategory, filterByCategory, parseRavingSearch, raveLabel } from './raving.ts'
-import { formatRange, parsePortfolioSearch, toTimelineRows } from './timeline.ts'
+import { formatRange, groupByYear, parsePortfolioSearch } from './timeline.ts'
 import { parseGallerySearch, tagsByUse } from './gallery.ts'
+import { latestEntries } from './entries.ts'
 
 describe('raving filters', () => {
   const ravings = [
@@ -48,12 +49,13 @@ describe('timeline', () => {
     assert.equal(formatRange({ date: '2026-10-01', ongoing: false }), 'Oct 2026')
   })
 
-  test('inserts a year marker at each change of year and alternates sides', () => {
-    const rows = toTimelineRows([{ date: '2025-05-01' }, { date: '2025-01-01' }, { date: '2023-01-01' }])
-    assert.deepEqual(
-      rows.map((row) => (row.type === 'year' ? row.year : row.side)),
-      ['2025', 'left', 'right', '2023', 'left'],
-    )
+  test('groups entries by the year they started, keeping their order', () => {
+    const groups = groupByYear([{ date: '2025-05-01' }, { date: '2025-01-01' }, { date: '2023-01-01' }])
+    assert.deepEqual(groups, [
+      { year: '2025', entries: [{ date: '2025-05-01' }, { date: '2025-01-01' }] },
+      { year: '2023', entries: [{ date: '2023-01-01' }] },
+    ])
+    assert.deepEqual(groupByYear([]), [])
   })
 
   test('?kind= accepts only known kinds', () => {
@@ -71,5 +73,21 @@ describe('gallery', () => {
   test('drops empty or non-string search values', () => {
     assert.deepEqual(parseGallerySearch({ tag: '', photo: 'abc' }), { photo: 'abc' })
     assert.deepEqual(parseGallerySearch({ tag: 5 }), {})
+  })
+})
+
+describe('entries', () => {
+  const post = { slug: 'p', title: 'Post', date: '2026-10-20', summary: 'Words', tags: [], draft: false, readingMinutes: 1 }
+  const review = {
+    slug: 'r', title: 'Review', date: '2026-10-21', subject: 'Album', creator: 'Band', year: 2026,
+    category: 'music' as const, rating: 9, tags: [], draft: false, readingMinutes: 1,
+  }
+
+  test('blog posts and reviews merge into one list, newest first', () => {
+    const entries = latestEntries([post], [review], 5)
+    assert.deepEqual(entries.map((entry) => entry.title), ['Review', 'Post'])
+    assert.deepEqual(entries.map((entry) => entry.detail), ['Album by Band', 'Words'])
+    assert.deepEqual(entries.map((entry) => entry.rating), [9, undefined])
+    assert.equal(latestEntries([post], [review], 1).length, 1)
   })
 })

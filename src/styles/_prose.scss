@@ -4,9 +4,8 @@
 // because the elements come from dangerouslySetInnerHTML and can't carry
 // module class names.
 .prose {
-  font-size: 1.0625rem;
-  line-height: 1.75;
-  max-width: $prose-width;
+  font-size: 1.125rem;
+  line-height: 1.7;
   overflow-wrap: break-word;
 
   > * + * {
@@ -53,17 +52,16 @@
   blockquote {
     margin-inline: 0;
     padding: 0.2em 0 0.2em 1.2em;
-    border-left: 3px solid var(--accent);
+    border-left: 2px solid var(--accent);
     font-family: $font-display;
     font-size: 1.2rem;
-    font-style: italic;
-    color: var(--text-muted);
+    color: var(--text);
   }
 
   img {
     display: block;
     border-radius: $radius-md;
-    background-color: var(--surface-sunken);
+    background-color: var(--surface);
   }
 
   figure {
@@ -74,7 +72,6 @@
     margin-top: $space-2;
     font-size: 0.875rem;
     color: var(--text-muted);
-    text-align: center;
   }
 
   code {
@@ -82,13 +79,13 @@
     font-size: 0.9em;
     padding: 0.1em 0.35em;
     border-radius: $radius-sm;
-    background: var(--surface-sunken);
+    background: var(--surface);
   }
 
   pre {
     padding: $space-4;
     border-radius: $radius-md;
-    background: var(--surface-sunken);
+    background: var(--surface);
     overflow-x: auto;
 
     code {

@@ -19,27 +19,19 @@ export function formatRange(entry: Pick<TimelineEntry, 'date' | 'endDate' | 'ong
   return end === start ? start : `${start} – ${end}`
 }
 
-export type TimelineRow<T> =
-  | { type: 'year'; year: string }
-  | { type: 'entry'; entry: T; side: 'left' | 'right' }
+export type YearGroup<T> = { year: string; entries: T[] }
 
 /**
- * Interleaves a year marker wherever the year changes, and alternates which
- * side of the spine each entry sits on (desktop only; mobile stacks them).
- * Entries are expected newest-first, as the pipeline writes them.
+ * Groups entries under the year they started. Entries are expected
+ * newest-first, as the pipeline writes them.
  */
-export function toTimelineRows<T extends { date: string }>(entries: readonly T[]): TimelineRow<T>[] {
-  const rows: TimelineRow<T>[] = []
-  let year: string | undefined
-  let index = 0
+export function groupByYear<T extends { date: string }>(entries: readonly T[]): YearGroup<T>[] {
+  const groups: YearGroup<T>[] = []
   for (const entry of entries) {
-    const entryYear = yearOf(entry.date)
-    if (entryYear !== year) {
-      rows.push({ type: 'year', year: entryYear })
-      year = entryYear
-    }
-    rows.push({ type: 'entry', entry, side: index % 2 === 0 ? 'left' : 'right' })
-    index++
+    const year = yearOf(entry.date)
+    const last = groups.at(-1)
+    if (last?.year === year) last.entries.push(entry)
+    else groups.push({ year, entries: [entry] })
   }
-  return rows
+  return groups
 }

@@ -12,7 +12,7 @@ import { RaveMeter } from '@/components/RaveMeter'
 import { Icon } from '@/components/Icon'
 import styles from '@/components/Article.module.scss'
 
-const route = getRouteApi('/raving/$slug')
+const route = getRouteApi('/reviews/$slug')
 
 export function RavePage() {
   const { slug } = route.useParams()
@@ -21,16 +21,15 @@ export function RavePage() {
   useDocumentTitle(rave.title, rave.summary)
 
   return (
-    <article className={styles.article} data-category={rave.category}>
-      <Link to="/raving" search={{ category: rave.category }} className={styles.back}>
-        <Icon name="arrowLeft" size={16} /> All {CATEGORY_NOUNS[rave.category]} raves
+    <article>
+      <Link to="/reviews" search={{ category: rave.category }} className={styles.back}>
+        <Icon name="arrowLeft" size={16} /> All {CATEGORY_NOUNS[rave.category]} reviews
       </Link>
 
       <header>
         <p className={styles.meta}>
           <CategoryBadge category={rave.category} />
           <time dateTime={rave.date}>{formatDate(rave.date)}</time>
-          <span aria-hidden="true">·</span>
           <span>{rave.readingMinutes} min read</span>
           {rave.draft ? <DraftBadge /> : null}
         </p>
@@ -52,13 +51,13 @@ export function RavePage() {
               </span>
             ) : null}
           </p>
-          <RaveMeter rating={rave.rating} size="large" />
+          <RaveMeter rating={rave.rating} />
         </div>
       </section>
 
       {rave.cover ? (
         <div className={styles.cover}>
-          <ResponsiveImage image={rave.cover} alt={rave.subject} sizes="(min-width: 900px) 880px, 100vw" />
+          <ResponsiveImage image={rave.cover} alt={rave.subject} sizes="(min-width: 680px) 640px, 100vw" />
         </div>
       ) : null}
 
@@ -72,7 +71,7 @@ export function RavePage() {
         </ul>
       ) : null}
 
-      <PostNav to="/raving/$slug" posts={ravings} current={rave.slug} />
+      <PostNav to="/reviews/$slug" posts={ravings} current={rave.slug} />
     </article>
   )
 }

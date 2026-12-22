@@ -3,7 +3,7 @@ import styles from './Badge.module.scss'
 
 export function CategoryBadge({ category }: { category: RavingCategory }) {
   return (
-    <span className={styles.category} data-category={category}>
+    <span className={styles.label}>
       {CATEGORY_LABELS[category]}
     </span>
   )
@@ -11,7 +11,7 @@ export function CategoryBadge({ category }: { category: RavingCategory }) {
 
 export function KindBadge({ kind }: { kind: TimelineKind }) {
   return (
-    <span className={styles.kind} data-kind={kind}>
+    <span className={styles.label}>
       {KIND_LABELS[kind]}
     </span>
   )

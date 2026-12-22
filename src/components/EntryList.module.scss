@@ -1,0 +1,79 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.list {
+  display: grid;
+  gap: $space-5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: $date-col 1fr auto;
+  align-items: baseline;
+
+  &:hover .link {
+    @include title-hover;
+  }
+
+  // The date goes under the title's column on phones, to give it the width.
+  @include below($bp-mobile) {
+    grid-template-columns: 1fr auto;
+
+    .date {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.date {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.title {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.link {
+  @include stretched-link;
+}
+
+.detail {
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.rating {
+  padding-left: $space-4;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+
+  small {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+}
+
+.year {
+  & + & {
+    margin-top: $space-7;
+  }
+
+  h2 {
+    margin-bottom: $space-5;
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+}

@@ -12,12 +12,6 @@
   }
 }
 
-@mixin card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: $radius-lg;
-}
-
 // Respects the user's reduced-motion setting for anything decorative.
 @mixin motion-safe {
   @media (prefers-reduced-motion: no-preference) {
@@ -30,51 +24,30 @@
   outline-offset: 3px;
 }
 
-@mixin container($width: $content-width) {
-  width: 100%;
-  max-width: $width + 2 * $gutter;
-  margin-inline: auto;
-  padding-inline: $gutter;
-}
+// Stretches a link over its nearest positioned ancestor, so a whole list
+// item is clickable while the link's name stays just its title.
+@mixin stretched-link {
+  text-decoration: none;
 
-@mixin eyebrow {
-  font-family: $font-sans;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-@mixin chip {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-2;
-  padding: 6px 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: $radius-pill;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    background-color 150ms,
-    border-color 150ms,
-    color 150ms;
-
-  &:hover {
-    border-color: var(--chip-accent, var(--accent));
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: $radius-md;
   }
 
   &:focus-visible {
-    @include focus-ring;
-  }
+    outline: none;
 
-  &[aria-pressed='true'] {
-    background: var(--chip-accent, var(--accent));
-    border-color: var(--chip-accent, var(--accent));
-    color: var(--on-accent);
+    &::after {
+      @include focus-ring;
+    }
   }
+}
+
+@mixin title-hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }

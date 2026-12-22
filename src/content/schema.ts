@@ -94,6 +94,8 @@ export const siteSchema = z.object({
   name: z.string().min(1),
   tagline: z.string().min(1),
   intro: optional(z.string()),
+  /** The small picture beside the home page intro. */
+  portrait: optional(z.object({ image: z.string().min(1), alt: z.string().min(1) })),
   portfolioPdf: optional(z.string()),
   socials: z.preprocess(
     (value) => value ?? [],

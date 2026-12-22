@@ -14,12 +14,19 @@ const monthFormat = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC',
 })
 
+const shortDayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+
 export function formatDate(date: string): string {
   return dayFormat.format(new Date(date))
 }
 
 export function formatMonth(date: string): string {
   return monthFormat.format(new Date(date))
+}
+
+/** "20 Oct", for lists already grouped by year. */
+export function formatDay(date: string): string {
+  return shortDayFormat.format(new Date(date))
 }
 
 export function yearOf(date: string): string {

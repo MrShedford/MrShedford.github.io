@@ -3,18 +3,14 @@
 
 // A single rambling or rave.
 
-.article {
-  @include container($prose-width);
-  padding-top: $space-6;
-}
-
 .back {
   display: inline-flex;
   align-items: center;
   gap: $space-2;
-  margin-bottom: $space-6;
+  min-height: 44px;
+  margin: -$space-3 0 $space-5;
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
 
@@ -27,23 +23,21 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: $space-2 $space-3;
-  margin-bottom: $space-4;
-  font-size: 0.875rem;
+  gap: $space-1 $space-4;
+  margin-bottom: $space-3;
+  font-size: 0.9375rem;
   color: var(--text-muted);
 }
 
 .title {
-  font-size: clamp(2.2rem, 6vw, 3.4rem);
-  font-weight: 650;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .summary {
   margin-top: $space-4;
-  font-family: $font-display;
-  font-size: 1.3rem;
-  font-style: italic;
+  font-size: 1.25rem;
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -55,12 +49,7 @@
     display: block;
     width: 100%;
     height: auto;
-    border-radius: $radius-lg;
-  }
-
-  // Wider than the text column on big screens, for a bit of drama.
-  @include above($bp-tablet) {
-    margin-inline: -80px;
+    border-radius: $radius-md;
   }
 }
 
@@ -71,31 +60,28 @@
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: $space-2;
+  gap: $space-2 $space-4;
   margin: $space-7 0 0;
   padding: $space-5 0 0;
   border-top: 1px solid var(--border);
   list-style: none;
 
   li {
-    padding: 4px 12px;
-    border-radius: $radius-pill;
-    background: var(--surface-sunken);
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     color: var(--text-muted);
   }
 }
 
 // The rave-specific panel: what's being reviewed, and the score.
 .verdict {
-  @include card;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: $space-2 $space-5;
   align-items: center;
   margin-top: $space-6;
   padding: $space-5;
-  border-left: 6px solid var(--cat);
+  border-radius: $radius-md;
+  background: var(--surface);
 
   @include below($bp-mobile) {
     grid-template-columns: 1fr;
@@ -107,7 +93,7 @@
   font-size: 3.5rem;
   font-weight: 700;
   line-height: 1;
-  color: var(--cat);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 
   small {
@@ -146,18 +132,17 @@
 }
 
 .postNavLink {
-  @include card;
   display: grid;
+  align-content: start;
   gap: $space-1;
-  padding: $space-4 $space-5;
+  padding: $space-4 0;
   font-family: $font-display;
   font-size: 1.05rem;
   font-weight: 600;
   text-decoration: none;
-  transition: border-color 150ms;
 
   &:hover {
-    border-color: var(--accent);
+    color: var(--accent);
   }
 }
 
@@ -171,8 +156,10 @@
 }
 
 .postNavLabel {
-  @include eyebrow;
   display: flex;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
   align-items: center;
   gap: $space-1;
 }

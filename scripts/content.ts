@@ -270,9 +270,13 @@ async function renderSite(
   images: ImageProcessor,
   relative: (file: string) => string,
 ): Promise<Site> {
-  const { intro, portfolioPdf, ...data } = site.data
+  const { intro, portfolioPdf, portrait, ...data } = site.data
+  const portraitImage = portrait
+    ? await images.process(portrait.image, relative(site.file)).then(({ exif, ...set }) => set)
+    : undefined
   return {
     ...data,
+    portrait: portrait && portraitImage ? { alt: portrait.alt, image: portraitImage } : undefined,
     // The CMS stores the PDF as a root-relative path (/files/x.pdf); re-root
     // it under the base so it works on a project-repo Pages URL too.
     portfolioPdf: portfolioPdf?.startsWith('/') ? base + portfolioPdf.slice(1) : portfolioPdf,

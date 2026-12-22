@@ -57,6 +57,7 @@ export type Photo = Omit<z.output<typeof photoSchema>, 'image'> & {
   exif?: Exif
 }
 
-export type Site = Omit<z.output<typeof siteSchema>, 'intro'> & {
+export type Site = Omit<z.output<typeof siteSchema>, 'intro' | 'portrait'> & {
+  portrait?: { image: ImageSet; alt: string }
   introHtml?: string
 }

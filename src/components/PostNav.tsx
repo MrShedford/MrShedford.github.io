@@ -5,7 +5,7 @@ import styles from './Article.module.scss'
 type Neighbour = { slug: string; title: string }
 
 type Props = {
-  to: '/ramblings/$slug' | '/raving/$slug'
+  to: '/blog/$slug' | '/reviews/$slug'
   /** The list, newest first, as the index pages show it. */
   posts: readonly Neighbour[]
   current: string

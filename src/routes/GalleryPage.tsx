@@ -30,8 +30,8 @@ export function GalleryPage() {
   ]
 
   return (
-    <div className={pageStyles.container}>
-      <PageHeader eyebrow="Photography" title="Gallery">
+    <div>
+      <PageHeader title="Gallery">
         Moments I stopped to look at properly.
       </PageHeader>
 
@@ -66,10 +66,11 @@ export function GalleryPage() {
                 <ResponsiveImage
                   image={photo.image}
                   alt={photo.title}
-                  sizes="(min-width: 1100px) 360px, (min-width: 640px) 45vw, 100vw"
+                  sizes="(min-width: 860px) 336px, (min-width: 580px) 48vw, 100vw"
                   eager={i < 3}
                 />
-                <span className={styles.overlay}>
+                {/* Hidden from screen readers: the image alt already says it. */}
+                <span className={styles.overlay} aria-hidden="true">
                   <span className={styles.tileTitle}>{photo.title}</span>
                 </span>
               </button>

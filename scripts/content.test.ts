@@ -263,6 +263,18 @@ describe('site', () => {
     const site = await readJson<{ portfolioPdf: string }>(root, 'site.json')
     assert.equal(site.portfolioPdf, '/my-site/files/cv.pdf')
   })
+
+  test('processes the home page picture, and needs alt text for it', async () => {
+    const photo = await sharp({ create: { width: 400, height: 600, channels: 3, background: '#88aadd' } })
+      .jpeg()
+      .toBuffer()
+    const portrait = 'portrait:\n  image: /uploads/me.jpg\n'
+    const { root } = await build({ 'site.yml': `${SITE}${portrait}  alt: Me\n`, 'uploads/me.jpg': photo })
+    const site = await readJson<{ portrait: { image: { src: string }; alt: string } }>(root, 'site.json')
+    assert.match(site.portrait.image.src, /^\/img\/me-/)
+    assert.equal(site.portrait.alt, 'Me')
+    await assert.rejects(build({ 'site.yml': SITE + portrait, 'uploads/me.jpg': photo }), /"portrait\.alt"/)
+  })
 })
 
 test('slugFor turns filenames into URL-safe slugs', () => {

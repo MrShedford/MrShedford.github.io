@@ -78,7 +78,7 @@ function contentPlugin(): Plugin {
 /**
  * GitHub Pages has no SPA rewrite, but it does serve 404.html for any unknown
  * path. Making that a copy of index.html means a deep link or a refresh on
- * /raving/some-post boots the app, and the router takes it from there.
+ * /reviews/some-post boots the app, and the router takes it from there.
  */
 function pagesFallback(): Plugin {
   let outDir: string

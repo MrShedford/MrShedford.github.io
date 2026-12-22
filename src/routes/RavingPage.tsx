@@ -6,17 +6,18 @@ import { countByCategory, filterByCategory } from '@/lib/raving'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { PageHeader } from '@/components/PageHeader'
 import { FilterChips, type ChipOption } from '@/components/FilterChips'
-import { RaveCard } from '@/components/RaveCard'
+import { reviewEntry } from '@/lib/entries'
+import { EntriesByYear } from '@/components/EntryList'
 import styles from './Page.module.scss'
 
-const route = getRouteApi('/raving')
+const route = getRouteApi('/reviews')
 
 export function RavingPage() {
   const { data: ravings } = useSuspenseQuery(ravingsQuery)
   const { category } = route.useSearch()
   const navigate = route.useNavigate()
   useDocumentTitle(
-    category ? `Raving: ${CATEGORY_LABELS[category]}` : 'Raving',
+    category ? `Reviews: ${CATEGORY_LABELS[category]}` : 'Reviews',
     'Reviews of music, video games, movies and TV.',
   )
 
@@ -28,13 +29,12 @@ export function RavingPage() {
       value: c,
       label: CATEGORY_LABELS[c],
       count: counts[c],
-      accent: { category: c },
     })),
   ]
 
   return (
-    <div className={styles.container}>
-      <PageHeader eyebrow="Reviews" title="Raving">
+    <div>
+      <PageHeader title="Reviews">
         How great I think something is, out of ten. Music, video games, movies and TV.
       </PageHeader>
 
@@ -50,23 +50,17 @@ export function RavingPage() {
             navigate({ search: value ? { category: value } : {}, replace: true, resetScroll: false })
           }
         />
-        <p className={styles.resultCount} aria-live="polite">
-          {visible.length} {visible.length === 1 ? 'rave' : 'raves'}
+        <p className="visually-hidden" aria-live="polite">
+          {visible.length} {visible.length === 1 ? 'review' : 'reviews'}
         </p>
       </div>
 
       {visible.length === 0 ? (
         <p className={styles.empty}>
-          No {category ? `${CATEGORY_NOUNS[category]} ` : ''}raves yet.
+          No {category ? `${CATEGORY_NOUNS[category]} ` : ''}reviews yet.
         </p>
       ) : (
-        <ul className={styles.grid}>
-          {visible.map((rave) => (
-            <li key={rave.slug}>
-              <RaveCard rave={rave} />
-            </li>
-          ))}
-        </ul>
+        <EntriesByYear entries={visible.map(reviewEntry)} />
       )}
     </div>
   )

@@ -2,6 +2,7 @@ import {
   createRootRouteWithContext,
   createRoute,
   createRouter,
+  redirect,
 } from '@tanstack/react-router'
 import type { QueryClient } from '@tanstack/react-query'
 import {
@@ -52,14 +53,14 @@ const indexRoute = createRoute({
 
 const ramblingsRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/ramblings',
+  path: '/blog',
   component: RamblingsPage,
   loader: ({ context }) => context.queryClient.ensureQueryData(ramblingsQuery),
 })
 
 const ramblingRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/ramblings/$slug',
+  path: '/blog/$slug',
   component: RamblingPage,
   // The list too, for the previous/next links at the foot of the post.
   loader: ({ context: { queryClient }, params }) =>
@@ -71,7 +72,7 @@ const ramblingRoute = createRoute({
 
 const ravingRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/raving',
+  path: '/reviews',
   component: RavingPage,
   validateSearch: parseRavingSearch,
   loader: ({ context }) => context.queryClient.ensureQueryData(ravingsQuery),
@@ -79,7 +80,7 @@ const ravingRoute = createRoute({
 
 const raveRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/raving/$slug',
+  path: '/reviews/$slug',
   component: RavePage,
   loader: ({ context: { queryClient }, params }) =>
     Promise.all([
@@ -104,6 +105,40 @@ const galleryRoute = createRoute({
   loader: ({ context }) => context.queryClient.ensureQueryData(galleryQuery),
 })
 
+// The blog and reviews used to live at /ramblings and /raving. Old links still work.
+const oldRamblingsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/ramblings',
+  beforeLoad: () => {
+    throw redirect({ to: '/blog', replace: true })
+  },
+})
+
+const oldRamblingRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/ramblings/$slug',
+  beforeLoad: ({ params }) => {
+    throw redirect({ to: '/blog/$slug', params, replace: true })
+  },
+})
+
+const oldRavingRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/raving',
+  validateSearch: parseRavingSearch,
+  beforeLoad: ({ search }) => {
+    throw redirect({ to: '/reviews', search, replace: true })
+  },
+})
+
+const oldRaveRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/raving/$slug',
+  beforeLoad: ({ params }) => {
+    throw redirect({ to: '/reviews/$slug', params, replace: true })
+  },
+})
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   ramblingsRoute,
@@ -112,6 +147,10 @@ const routeTree = rootRoute.addChildren([
   raveRoute,
   portfolioRoute,
   galleryRoute,
+  oldRamblingsRoute,
+  oldRamblingRoute,
+  oldRavingRoute,
+  oldRaveRoute,
 ])
 
 export function createAppRouter(queryClient: QueryClient) {

@@ -17,7 +17,7 @@ export const CATEGORY_LABELS: Record<RavingCategory, string> = {
   tv: 'TV',
 }
 
-/** For running text: "All TV raves", "No video game raves yet". */
+/** For running text: "All TV reviews", "No video game reviews yet". */
 export const CATEGORY_NOUNS: Record<RavingCategory, string> = {
   music: 'music',
   'video-games': 'video game',

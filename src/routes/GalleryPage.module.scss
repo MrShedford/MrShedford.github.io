@@ -3,9 +3,12 @@
 
 // Masonry via CSS columns: every photo keeps its own aspect ratio.
 .masonry {
-  columns: 3 280px;
+  // Breaks out of the text column, to give the photos room.
+  --wide: min(100vw - 2 * #{$gutter}, #{$wide-width});
+
+  columns: 3 260px;
   column-gap: $space-4;
-  margin: 0;
+  margin: 0 calc((100% - var(--wide)) / 2);
   padding: 0;
   list-style: none;
 }
@@ -23,24 +26,17 @@
   border: 0;
   border-radius: $radius-md;
   overflow: hidden;
-  background: var(--surface-sunken);
+  background: var(--surface);
   cursor: zoom-in;
 
   img {
     display: block;
     width: 100%;
     height: auto;
-    transition: transform 600ms $ease-out;
   }
 
   &:hover,
   &:focus-visible {
-    @include motion-safe {
-      img {
-        transform: scale(1.04);
-      }
-    }
-
     .overlay {
       opacity: 1;
     }
@@ -53,7 +49,7 @@
   display: flex;
   align-items: flex-end;
   padding: $space-4;
-  background: linear-gradient(to top, rgb(27 20 17 / 0.7), transparent 50%);
+  background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent 50%);
   opacity: 0;
   transition: opacity 250ms;
 
@@ -64,7 +60,7 @@
 }
 
 .tileTitle {
-  color: #fff8f0;
+  color: #ffffff;
   font-family: $font-display;
   font-size: 1.05rem;
   font-weight: 600;

@@ -6,11 +6,8 @@ import { useEffect, useState, type RefObject } from 'react'
  * - `--progress` (0 to 1) on the container: how far the reader has got,
  *   measured at the middle of the viewport. The spine's fill scales by it.
  *   Written straight to the style, so scrolling never re-renders React.
- * - `data-visible` on each `[data-reveal]` row once it scrolls into view,
- *   which the CSS animates in. Set once and left, so nothing flickers back
- *   out when scrolling up.
  * - The id of the entry crossing the middle of the viewport, returned, so the
- *   page can highlight it and show its year.
+ *   timeline can highlight it.
  *
  * `deps` should change whenever the rendered rows do (e.g. a filter), so the
  * observers pick up the new elements.
@@ -39,22 +36,6 @@ export function useTimelineScroll(
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
 
-    const rows = container.querySelectorAll<HTMLElement>('[data-reveal]')
-    const reveal = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          ;(entry.target as HTMLElement).dataset.visible = 'true'
-          reveal.unobserve(entry.target)
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.1 },
-    )
-    rows.forEach((row) => reveal.observe(row))
-    // Only now opt in to the hidden-until-revealed styles, so if this effect
-    // never runs, every entry is simply visible.
-    container.dataset.revealReady = 'true'
-
     // A zero-height band across the middle of the viewport: whichever entry
     // is crossing it is the one being read.
     const entries = container.querySelectorAll<HTMLElement>('[data-entry]')
@@ -73,7 +54,6 @@ export function useTimelineScroll(
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
-      reveal.disconnect()
       focus.disconnect()
     }
   }, [containerRef, ...deps])

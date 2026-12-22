@@ -10,7 +10,7 @@ import { DraftBadge } from '@/components/Badge'
 import { Icon } from '@/components/Icon'
 import styles from '@/components/Article.module.scss'
 
-const route = getRouteApi('/ramblings/$slug')
+const route = getRouteApi('/blog/$slug')
 
 export function RamblingPage() {
   const { slug } = route.useParams()
@@ -19,15 +19,14 @@ export function RamblingPage() {
   useDocumentTitle(post.title, post.summary)
 
   return (
-    <article className={styles.article}>
-      <Link to="/ramblings" className={styles.back}>
-        <Icon name="arrowLeft" size={16} /> All ramblings
+    <article>
+      <Link to="/blog" className={styles.back}>
+        <Icon name="arrowLeft" size={16} /> All posts
       </Link>
 
       <header>
         <p className={styles.meta}>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
-          <span aria-hidden="true">·</span>
           <span>{post.readingMinutes} min read</span>
           {post.draft ? <DraftBadge /> : null}
         </p>
@@ -37,7 +36,7 @@ export function RamblingPage() {
 
       {post.cover ? (
         <div className={styles.cover}>
-          <ResponsiveImage image={post.cover} alt="" sizes="(min-width: 900px) 880px, 100vw" eager />
+          <ResponsiveImage image={post.cover} alt="" sizes="(min-width: 680px) 640px, 100vw" eager />
         </div>
       ) : null}
 
@@ -51,7 +50,7 @@ export function RamblingPage() {
         </ul>
       ) : null}
 
-      <PostNav to="/ramblings/$slug" posts={posts} current={post.slug} />
+      <PostNav to="/blog/$slug" posts={posts} current={post.slug} />
     </article>
   )
 }

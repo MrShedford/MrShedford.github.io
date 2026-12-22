@@ -2,16 +2,14 @@
 // light/dark switch happens at runtime; these are the things that never
 // change per theme.
 
-$font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-// Headings, the big name, taglines and quotes. Inter, same as body text; kept
+$font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+// Headings, the big name, taglines and quotes. The same as body text; kept
 // separate so display type can change without touching every component.
 $font-display: $font-sans;
 $font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
 
-$radius-sm: 6px;
-$radius-md: 12px;
-$radius-lg: 20px;
-$radius-pill: 999px;
+$radius-sm: 3px;
+$radius-md: 4px;
 
 $space-1: 4px;
 $space-2: 8px;
@@ -22,11 +20,14 @@ $space-6: 32px;
 $space-7: 48px;
 $space-8: 72px;
 
-$content-width: 1120px;
-$prose-width: 720px;
-$gutter: 16px;
+// Everything lives in one narrow column. Only the gallery is wider.
+$content-width: 640px;
+$wide-width: 1040px;
+$gutter: 20px;
+// Dates down the left of every list line up.
+$date-col: 92px;
 
 $bp-mobile: 640px;
-$bp-tablet: 900px;
+$bp-tablet: 960px;
 
 $ease-out: cubic-bezier(0.22, 1, 0.36, 1);

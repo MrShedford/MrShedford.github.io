@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import type { Photo } from '@/content/types'
 import { formatDate } from '@/lib/format'
 import { ResponsiveImage } from './ResponsiveImage'
@@ -25,7 +25,9 @@ export function Lightbox({ photos, current, onNavigate, onClose }: Props) {
   const previous = index > 0 ? photos[index - 1] : undefined
   const next = index < photos.length - 1 ? photos[index + 1] : undefined
 
-  useEffect(() => {
+  // A layout effect, because its cleanup runs while the dialog is still in the
+  // page: only then does close() hand focus back to the photo that opened it.
+  useLayoutEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
     if (!dialog.open) dialog.showModal()

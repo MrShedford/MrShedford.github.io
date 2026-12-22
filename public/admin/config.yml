@@ -27,10 +27,10 @@ slug:
   clean_accents: true
 
 collections:
-  # ---------------------------------------------------------------- Ramblings
+  # ---------------------------------------------------------------- Blog
   - name: ramblings
-    label: Ramblings
-    label_singular: Rambling
+    label: Blog
+    label_singular: Blog post
     description: Long-form blog posts.
     folder: content/ramblings
     create: true
@@ -64,10 +64,10 @@ collections:
         hint: Drafts are saved but left off the live site.
       - { label: Body, name: body, widget: markdown }
 
-  # ------------------------------------------------------------------ Raving
+  # ------------------------------------------------------------------ Reviews
   - name: raving
-    label: Raving
-    label_singular: Rave
+    label: Reviews
+    label_singular: Review
     description: Reviews of music, video games, movies and TV.
     folder: content/raving
     create: true
@@ -198,6 +198,13 @@ collections:
           - { label: Your name, name: name, widget: string }
           - { label: Tagline, name: tagline, widget: string }
           - { label: Home page intro, name: intro, widget: markdown, required: false }
+          - label: Home page picture
+            name: portrait
+            widget: object
+            required: false
+            fields:
+              - { label: Picture, name: image, widget: image, hint: 'Sits beside your intro. Upright pictures work best.' }
+              - { label: Description, name: alt, widget: string, hint: 'What the picture shows, for people using a screen reader.' }
           - label: Portfolio PDF
             name: portfolioPdf
             widget: file

@@ -4,19 +4,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: $space-2 $space-3;
-  --pip-w: 8px;
-  --pip-h: 14px;
-}
-
-.large {
-  composes: meter;
-  --pip-w: 14px;
-  --pip-h: 26px;
-
-  .label {
-    font-size: 1rem;
-  }
+  gap: $space-2 $space-4;
 }
 
 .pips {
@@ -25,22 +13,18 @@
 }
 
 .pip {
-  width: var(--pip-w);
-  height: var(--pip-h);
-  border-radius: 3px;
+  width: 18px;
+  height: 6px;
+  border-radius: 1px;
   background: var(--border);
 }
 
 .pipOn {
   composes: pip;
-  background: var(--cat, var(--accent));
+  background: var(--accent);
 }
 
 .label {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--text-muted);
-
-  strong {
-    color: var(--text);
-  }
 }

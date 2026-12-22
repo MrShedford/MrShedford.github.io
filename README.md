@@ -2,8 +2,8 @@
 
 My corner of the internet:
 
-- **Ramblings**: the blog.
-- **Raving**: reviews of music, video games, movies and TV, scored out of ten and filterable by category.
+- **Blog**: long-form posts, kept in `content/ramblings`.
+- **Reviews**, kept in `content/raving`: music, video games, movies and TV, scored out of ten and filterable by category.
 - **Portfolio**: an interactive scrolling timeline, with a one-click PDF version.
 - **Gallery**: photography, with a lightbox and EXIF details.
 
@@ -45,7 +45,7 @@ You'll need a GitHub token the first time:
 
 The editor gives you:
 - a rich-text editor for post bodies, with a toolbar for headings, bold, links, quotes, lists and images; you can flip to raw Markdown at any time
-- form fields for title, date, tags, cover image, and, for raves, category and rating
+- form fields for title, date, tags, cover image, and, for reviews, category and rating
 - drag-and-drop photo uploads
 
 Saving commits to the repo, and the site redeploys within a minute or two.
@@ -54,7 +54,7 @@ Saving commits to the repo, and the site redeploys within a minute or two.
 
 ### Option 2: edit files directly
 
-Everything lives in `content/`. The filename becomes the URL (`content/raving/outer-wilds.md` → `/raving/outer-wilds`).
+Everything lives in `content/`. The filename becomes the URL (`content/raving/outer-wilds.md` → `/reviews/outer-wilds`).
 
 **`content/ramblings/*.md`**
 ```yaml
@@ -92,7 +92,7 @@ summary: Shown on the timeline card
 link: https://…
 image: /uploads/…
 ---
-Details shown when the entry is expanded.
+Details shown under the summary.
 ```
 
 **`content/gallery/*.yml`**: one file per photo:
@@ -104,7 +104,7 @@ date: 2025-09-14       # optional; falls back to the camera's own date
 tags: [landscape, sunset]
 ```
 
-**`content/site.yml`**: your name, tagline, home-page intro, social links, and the portfolio PDF path.
+**`content/site.yml`**: your name, tagline, home-page intro and picture, social links, and the portfolio PDF path.
 
 If a file has a mistake (a rating of 11, a misspelled category, a missing image), the build stops and names the file and field. In dev it appears as an overlay in the browser.
 
@@ -152,6 +152,6 @@ public/data/*.json  ← generated, gitignored
 React pages (src/routes), TanStack Router (src/router.tsx)
 ```
 
-- **Theme**: colours are CSS custom properties in `src/styles/main.scss` (light and dark), with fonts and spacing in `src/styles/_variables.scss`. The palette is terracotta, deep red, sage, forest and ochre on cream or umber.
-- **Raving categories / timeline kinds**: `src/content/taxonomy.ts` (the schema and UI follow from it), plus the matching `select` options in `public/admin/config.yml`. A new category also wants an accent colour in `src/styles/main.scss`.
+- **Theme**: colours are CSS custom properties in `src/styles/main.scss` (light and dark), with fonts and spacing in `src/styles/_variables.scss`. Soft off-white (light) or a very dark green-grey (dark), with forest green accents: `--accent` for text and lines, `--accent-solid` behind white text. Keep text colours at 4.5:1 or better against both `--bg` and `--surface`.
+- **Review categories / timeline kinds**: `src/content/taxonomy.ts` (the schema and UI follow from it), plus the matching `select` options in `public/admin/config.yml`.
 - **GitHub Pages SPA routing**: the build copies `index.html` to `404.html`, so deep links and refreshes work.
