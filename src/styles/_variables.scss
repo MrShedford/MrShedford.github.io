@@ -2,7 +2,7 @@
 // light/dark switch happens at runtime; these are the things that never
 // change per theme.
 
-$font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-sans: 'Open Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 // Headings, the big name, taglines and quotes. The same as body text; kept
 // separate so display type can change without touching every component.
 $font-display: $font-sans;
