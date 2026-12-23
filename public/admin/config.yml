@@ -28,11 +28,11 @@ slug:
 
 collections:
   # ---------------------------------------------------------------- Blog
-  - name: ramblings
+  - name: blog
     label: Blog
     label_singular: Blog post
     description: Long-form blog posts.
-    folder: content/ramblings
+    folder: content/blog
     create: true
     slug: '{{slug}}'
     summary: '{{title}} · {{date}}'
@@ -65,11 +65,11 @@ collections:
       - { label: Body, name: body, widget: markdown }
 
   # ------------------------------------------------------------------ Reviews
-  - name: raving
+  - name: reviews
     label: Reviews
     label_singular: Review
     description: Reviews of music, video games, movies and TV.
-    folder: content/raving
+    folder: content/reviews
     create: true
     slug: '{{slug}}'
     summary: '{{title}} · {{category}} · {{rating}}/10'

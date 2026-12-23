@@ -42,32 +42,32 @@ async function build(files: Record<string, string | Buffer>, options: { includeD
   return { root, result }
 }
 
-describe('ramblings', () => {
+describe('blog', () => {
   const files = {
-    'ramblings/older.md': `---\ntitle: Older\ndate: 2024-01-01\n---\nHello`,
-    'ramblings/newer.md': `---\ntitle: Newer\ndate: 2025-06-01\ntags: [a, b]\n---\n## Heading\n\nBody text`,
-    'ramblings/secret.md': `---\ntitle: Draft\ndate: 2026-01-01\ndraft: true\n---\nWIP`,
+    'blog/older.md': `---\ntitle: Older\ndate: 2024-01-01\n---\nHello`,
+    'blog/newer.md': `---\ntitle: Newer\ndate: 2025-06-01\ntags: [a, b]\n---\n## Heading\n\nBody text`,
+    'blog/secret.md': `---\ntitle: Draft\ndate: 2026-01-01\ndraft: true\n---\nWIP`,
   }
 
   test('lists newest first, without bodies, and leaves drafts out', async () => {
     const { root, result } = await build(files)
-    const list = await readJson<Array<Record<string, unknown>>>(root, 'ramblings.json')
+    const list = await readJson<Array<Record<string, unknown>>>(root, 'blog.json')
     assert.deepEqual(list.map((post) => post.slug), ['newer', 'older'])
     assert.equal(list[0]!.html, undefined)
     assert.deepEqual(list[0]!.tags, ['a', 'b'])
-    assert.equal(result.counts.ramblings, 2)
+    assert.equal(result.counts.blog, 2)
   })
 
   test('writes a detail file per post with rendered HTML', async () => {
     const { root } = await build(files)
-    const post = await readJson<{ html: string; readingMinutes: number }>(root, 'ramblings/newer.json')
+    const post = await readJson<{ html: string; readingMinutes: number }>(root, 'blog/newer.json')
     assert.match(post.html, /<h2[^>]*>Heading<\/h2>/)
     assert.equal(post.readingMinutes, 1)
   })
 
   test('includes drafts when asked (dev)', async () => {
     const { root } = await build(files, { includeDrafts: true })
-    const list = await readJson<Array<{ slug: string }>>(root, 'ramblings.json')
+    const list = await readJson<Array<{ slug: string }>>(root, 'blog.json')
     assert.deepEqual(list.map((post) => post.slug), ['secret', 'newer', 'older'])
   })
 })
@@ -76,14 +76,14 @@ describe('validation', () => {
   test('names the file and field for bad frontmatter, all problems at once', async () => {
     await assert.rejects(
       build({
-        'raving/too-good.md': `---\ntitle: X\ndate: 2025-01-01\ncategory: music\nsubject: Y\nrating: 11\n---\n`,
-        'raving/wrong-category.md': `---\ntitle: X\ndate: 2025-01-01\ncategory: books\nsubject: Y\nrating: 5\n---\n`,
+        'reviews/too-good.md': `---\ntitle: X\ndate: 2025-01-01\ncategory: music\nsubject: Y\nrating: 11\n---\n`,
+        'reviews/wrong-category.md': `---\ntitle: X\ndate: 2025-01-01\ncategory: books\nsubject: Y\nrating: 5\n---\n`,
       }),
       (error: unknown) => {
         assert.ok(error instanceof ContentError)
         assert.match(error.message, /2 problems/)
-        assert.match(error.message, /content\/raving\/too-good\.md: "rating"/)
-        assert.match(error.message, /content\/raving\/wrong-category\.md: "category"/)
+        assert.match(error.message, /content\/reviews\/too-good\.md: "rating"/)
+        assert.match(error.message, /content\/reviews\/wrong-category\.md: "category"/)
         return true
       },
     )
@@ -99,16 +99,16 @@ describe('validation', () => {
 
   test('rejects a date that is not a date', async () => {
     await assert.rejects(
-      build({ 'ramblings/x.md': `---\ntitle: X\ndate: someday\n---\n` }),
+      build({ 'blog/x.md': `---\ntitle: X\ndate: someday\n---\n` }),
       /"date": "someday" is not a date/,
     )
   })
 
   test('treats empty optional fields from the CMS as absent', async () => {
     const { root } = await build({
-      'ramblings/x.md': `---\ntitle: X\ndate: 2025-01-01\nsummary: ''\ncover: ''\ntags:\n---\n`,
+      'blog/x.md': `---\ntitle: X\ndate: 2025-01-01\nsummary: ''\ncover: ''\ntags:\n---\n`,
     })
-    const [post] = await readJson<Array<Record<string, unknown>>>(root, 'ramblings.json')
+    const [post] = await readJson<Array<Record<string, unknown>>>(root, 'blog.json')
     assert.equal(post!.summary, undefined)
     assert.equal(post!.cover, undefined)
     assert.deepEqual(post!.tags, [])
@@ -116,28 +116,28 @@ describe('validation', () => {
 
   test('reports a missing image', async () => {
     await assert.rejects(
-      build({ 'ramblings/x.md': `---\ntitle: X\ndate: 2025-01-01\ncover: /uploads/nope.jpg\n---\n` }),
+      build({ 'blog/x.md': `---\ntitle: X\ndate: 2025-01-01\ncover: /uploads/nope.jpg\n---\n` }),
       /"\/uploads\/nope\.jpg" not found/,
     )
   })
 
   test('refuses image paths that escape content/uploads', async () => {
     await assert.rejects(
-      build({ 'ramblings/x.md': `---\ntitle: X\ndate: 2025-01-01\ncover: /uploads/../site.yml\n---\n` }),
+      build({ 'blog/x.md': `---\ntitle: X\ndate: 2025-01-01\ncover: /uploads/../site.yml\n---\n` }),
       /outside content\/uploads/,
     )
   })
 })
 
-describe('raving', () => {
+describe('reviews', () => {
   test('keeps category and rating, sorted newest first', async () => {
     const { root } = await build({
-      'raving/a.md': `---\ntitle: A\ndate: 2025-01-01\ncategory: tv\nsubject: Show\nrating: 7\n---\n`,
-      'raving/b.md': `---\ntitle: B\ndate: 2025-03-01\ncategory: video-games\nsubject: Game\nrating: 10\nyear: 2020\n---\n`,
+      'reviews/a.md': `---\ntitle: A\ndate: 2025-01-01\ncategory: tv\nsubject: Show\nrating: 7\n---\n`,
+      'reviews/b.md': `---\ntitle: B\ndate: 2025-03-01\ncategory: video-games\nsubject: Game\nrating: 10\nyear: 2020\n---\n`,
     })
     const list = await readJson<Array<{ slug: string; category: string; rating: number; year?: number }>>(
       root,
-      'raving.json',
+      'reviews.json',
     )
     assert.deepEqual(
       list.map(({ slug, category, rating }) => [slug, category, rating]),
@@ -181,9 +181,9 @@ describe('images', () => {
   test('rewrites Markdown images to responsive <img> tags', async () => {
     const { root } = await build({
       'uploads/pic.jpg': photo,
-      'ramblings/x.md': `---\ntitle: X\ndate: 2025-01-01\n---\n![Alt text](/uploads/pic.jpg "A caption")`,
+      'blog/x.md': `---\ntitle: X\ndate: 2025-01-01\n---\n![Alt text](/uploads/pic.jpg "A caption")`,
     })
-    const post = await readJson<{ html: string }>(root, 'ramblings/x.json')
+    const post = await readJson<{ html: string }>(root, 'blog/x.json')
     assert.match(post.html, /<figure><img src="\/img\/pic-[0-9a-f]{10}-960\.webp" srcset="[^"]+"/)
     assert.match(post.html, /alt="Alt text"/)
     assert.match(post.html, /<figcaption>A caption<\/figcaption>/)
@@ -213,8 +213,8 @@ describe('images', () => {
     after(() => new Promise<void>((resolve) => server.close(() => resolve())))
 
     test('downloads and processes them like uploads, once', async () => {
-      const { root } = await build({ 'raving/x.md': rave(`${origin}/cover.jpg`) })
-      const [entry] = await readJson<Array<{ cover: Record<string, unknown> }>>(root, 'raving.json')
+      const { root } = await build({ 'reviews/x.md': rave(`${origin}/cover.jpg`) })
+      const [entry] = await readJson<Array<{ cover: Record<string, unknown> }>>(root, 'reviews.json')
       assert.match(String(entry!.cover.src), /^\/img\/cover-[0-9a-f]{10}-960\.webp$/)
       assert.equal(entry!.cover.width, 1200)
 
@@ -225,15 +225,15 @@ describe('images', () => {
 
     test('names the file and link when a URL is dead', async () => {
       await assert.rejects(
-        build({ 'raving/x.md': rave(`${origin}/gone.jpg`) }),
-        /content\/raving\/x\.md: couldn't download image ".*\/gone\.jpg" \(HTTP 404\)/,
+        build({ 'reviews/x.md': rave(`${origin}/gone.jpg`) }),
+        /content\/reviews\/x\.md: couldn't download image ".*\/gone\.jpg" \(HTTP 404\)/,
       )
     })
 
     test('rejects a URL that is a web page, not an image', async () => {
       await assert.rejects(
-        build({ 'raving/x.md': rave(`${origin}/page.html`) }),
-        /content\/raving\/x\.md: image ".*\/page\.html" is not a readable image/,
+        build({ 'reviews/x.md': rave(`${origin}/page.html`) }),
+        /content\/reviews\/x\.md: image ".*\/page\.html" is not a readable image/,
       )
     })
   })
@@ -241,17 +241,17 @@ describe('images', () => {
   test('reuses unchanged images and prunes ones no longer used', async () => {
     const { root } = await build({
       'uploads/pic.jpg': photo,
-      'ramblings/x.md': `---\ntitle: X\ndate: 2025-01-01\ncover: /uploads/pic.jpg\n---\n`,
+      'blog/x.md': `---\ntitle: X\ndate: 2025-01-01\ncover: /uploads/pic.jpg\n---\n`,
     })
     const imgDir = path.join(root, 'public', 'img')
-    const [post] = await readJson<Array<{ cover: { src: string } }>>(root, 'ramblings.json')
+    const [post] = await readJson<Array<{ cover: { src: string } }>>(root, 'blog.json')
     const file = path.join(imgDir, path.basename(post!.cover.src))
     const firstBuild = (await stat(file)).mtimeMs
 
     await buildContent({ root, base: '/', includeDrafts: false })
     assert.equal((await stat(file)).mtimeMs, firstBuild, 'second build should not re-encode')
 
-    await rm(path.join(root, 'content', 'ramblings', 'x.md'))
+    await rm(path.join(root, 'content', 'blog', 'x.md'))
     await buildContent({ root, base: '/', includeDrafts: false })
     await assert.rejects(stat(file), 'unused image should be pruned')
   })
@@ -286,8 +286,8 @@ test('slugFor turns filenames into URL-safe slugs', () => {
 test('two files with the same slug are rejected', async () => {
   await assert.rejects(
     build({
-      'ramblings/Hello World.md': `---\ntitle: A\ndate: 2025-01-01\n---\n`,
-      'ramblings/hello-world.md': `---\ntitle: B\ndate: 2025-01-01\n---\n`,
+      'blog/Hello World.md': `---\ntitle: A\ndate: 2025-01-01\n---\n`,
+      'blog/hello-world.md': `---\ntitle: B\ndate: 2025-01-01\n---\n`,
     }),
     /would both be at \/hello-world/,
   )

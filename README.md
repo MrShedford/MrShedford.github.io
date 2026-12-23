@@ -2,8 +2,8 @@
 
 My corner of the internet:
 
-- **Blog**: long-form posts, kept in `content/ramblings`.
-- **Reviews**, kept in `content/raving`: music, video games, movies and TV, scored out of ten and filterable by category.
+- **Blog**: long-form posts, kept in `content/blog`.
+- **Reviews**, kept in `content/reviews`: music, video games, movies and TV, scored out of ten and filterable by category.
 - **Portfolio**: an interactive scrolling timeline, with a one-click PDF version.
 - **Gallery**: photography, with a lightbox and EXIF details.
 
@@ -54,9 +54,9 @@ Saving commits to the repo, and the site redeploys within a minute or two.
 
 ### Option 2: edit files directly
 
-Everything lives in `content/`. The filename becomes the URL (`content/raving/outer-wilds.md` → `/reviews/outer-wilds`).
+Everything lives in `content/`. The filename becomes the URL (`content/reviews/outer-wilds.md` → `/reviews/outer-wilds`).
 
-**`content/ramblings/*.md`**
+**`content/blog/*.md`**
 ```yaml
 ---
 title: On slow mornings        # required
@@ -69,7 +69,7 @@ draft: false
 The post, in Markdown. ![Alt text](/uploads/another.jpg "Optional caption")
 ```
 
-**`content/raving/*.md`**: the same fields, plus:
+**`content/reviews/*.md`**: the same fields, plus:
 ```yaml
 category: music        # music | video-games | movies | tv
 subject: The thing being reviewed

@@ -44,7 +44,7 @@ export type BuildOptions = {
 }
 
 export type BuildResult = {
-  counts: Record<'ramblings' | 'raving' | 'portfolio' | 'gallery', number>
+  counts: Record<'blog' | 'reviews' | 'portfolio' | 'gallery', number>
 }
 
 type Loaded<T> = { slug: string; file: string; data: T; body: string }
@@ -78,8 +78,8 @@ export async function buildContent(options: BuildOptions): Promise<BuildResult> 
     collect(loadCollection(path.join(contentDir, folder), schema, relative, report), [])
 
   const [ramblingFiles, ravingFiles, timelineFiles, photoFiles, siteFile] = await Promise.all([
-    load('ramblings', ramblingSchema),
-    load('raving', ravingSchema),
+    load('blog', ramblingSchema),
+    load('reviews', ravingSchema),
     load('portfolio', timelineSchema),
     load('gallery', photoSchema),
     collect(loadSite(path.join(contentDir, 'site.yml'), relative), undefined),
@@ -187,12 +187,12 @@ export async function buildContent(options: BuildOptions): Promise<BuildResult> 
 
   await Promise.all([
     write('site.json', site),
-    write('ramblings.json', sortedRamblings.map(({ html, ...meta }): RamblingMeta => meta)),
-    write('raving.json', sortedRavings.map(({ html, ...meta }): RavingMeta => meta)),
+    write('blog.json', sortedRamblings.map(({ html, ...meta }): RamblingMeta => meta)),
+    write('reviews.json', sortedRavings.map(({ html, ...meta }): RavingMeta => meta)),
     write('portfolio.json', sortedTimeline),
     write('gallery.json', sortedPhotos),
-    ...sortedRamblings.map((post) => write(`ramblings/${post.slug}.json`, post)),
-    ...sortedRavings.map((post) => write(`raving/${post.slug}.json`, post)),
+    ...sortedRamblings.map((post) => write(`blog/${post.slug}.json`, post)),
+    ...sortedRavings.map((post) => write(`reviews/${post.slug}.json`, post)),
   ])
 
   // Overwrite-then-prune rather than wipe-then-write, so the dev server never
@@ -202,8 +202,8 @@ export async function buildContent(options: BuildOptions): Promise<BuildResult> 
 
   return {
     counts: {
-      ramblings: sortedRamblings.length,
-      raving: sortedRavings.length,
+      blog: sortedRamblings.length,
+      reviews: sortedRavings.length,
       portfolio: sortedTimeline.length,
       gallery: sortedPhotos.length,
     },

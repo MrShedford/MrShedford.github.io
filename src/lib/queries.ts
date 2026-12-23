@@ -16,8 +16,8 @@ import { fetchJson, NotFoundError } from '@/lib/fetchJson'
  * and components read the same keys with useSuspenseQuery, so whatever a
  * hover-prefetch already loaded renders instantly.
  *
- * Keys nest (['raving'] is the list, ['raving', slug] a post), so
- * invalidating ['raving'] after a content edit refreshes both.
+ * Keys nest (['reviews'] is the list, ['reviews', slug] a post), so
+ * invalidating ['reviews'] after a content edit refreshes both.
  */
 
 function dataUrl(file: string): string {
@@ -30,25 +30,25 @@ export const siteQuery = queryOptions({
 })
 
 export const ramblingsQuery = queryOptions({
-  queryKey: ['ramblings'],
-  queryFn: () => fetchJson<RamblingMeta[]>(dataUrl('ramblings.json')),
+  queryKey: ['blog'],
+  queryFn: () => fetchJson<RamblingMeta[]>(dataUrl('blog.json')),
 })
 
 export const ramblingQuery = (slug: string) =>
   queryOptions({
-    queryKey: ['ramblings', slug],
-    queryFn: () => fetchJson<Rambling>(dataUrl(`ramblings/${encodeURIComponent(slug)}.json`)),
+    queryKey: ['blog', slug],
+    queryFn: () => fetchJson<Rambling>(dataUrl(`blog/${encodeURIComponent(slug)}.json`)),
   })
 
 export const ravingsQuery = queryOptions({
-  queryKey: ['raving'],
-  queryFn: () => fetchJson<RavingMeta[]>(dataUrl('raving.json')),
+  queryKey: ['reviews'],
+  queryFn: () => fetchJson<RavingMeta[]>(dataUrl('reviews.json')),
 })
 
 export const ravingQuery = (slug: string) =>
   queryOptions({
-    queryKey: ['raving', slug],
-    queryFn: () => fetchJson<Raving>(dataUrl(`raving/${encodeURIComponent(slug)}.json`)),
+    queryKey: ['reviews', slug],
+    queryFn: () => fetchJson<Raving>(dataUrl(`reviews/${encodeURIComponent(slug)}.json`)),
   })
 
 export const portfolioQuery = queryOptions({
